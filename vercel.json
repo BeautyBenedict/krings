@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "cd web && npm install",
-  "buildCommand": "cd web && npm run build",
+  "installCommand": "cd web 2>/dev/null; npm install",
+  "buildCommand": "cd web 2>/dev/null; npm run build && mkdir -p web && cp -r dist web/",
   "outputDirectory": "web/dist"
 }
