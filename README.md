@@ -23,14 +23,25 @@ Empty seats are played by bots inside the contract, so one person can play a ful
 
 Bot votes are based on public information, so they can be worked out.
 
-## Run it
+## Contract
+Deployed on Sepolia at [`0xD3d5cC040010c501d41567feb8B58a465f25F68e`](https://sepolia.etherscan.io/address/0xD3d5cC040010c501d41567feb8B58a465f25F68e).
+
+## Play
+Open the site in a wallet browser (for example MetaMask's in-app browser) with some Sepolia ETH.
+- **Play solo vs 3 bots** creates and starts a table in two transactions.
+- **Host a table** gives you a table number and an invite link. Friends take the other seats, and empty seats become bots.
+
+## Run it locally
 ```bash
 npm ci
-npm test
+npm test              # contract tests on the FHEVM mock
+cd web && npm install
+npm run dev           # frontend
 ```
+`?sim=1` on the frontend URL runs an offline preview of the interface with no wallet or chain.
 
-## Deploy to Sepolia
-Add a repository secret named `DEPLOYER_PRIVATE_KEY` (a test-only wallet), then run **Actions → Deploy to Sepolia**.
+## Deploy
+The contract is deployed by pushing to the `deploy` branch (or running **Actions -> Deploy to Sepolia**). It needs a `DEPLOYER_PRIVATE_KEY` repository secret for a test-only wallet. The result is saved to `deployments/sepolia.json`. The frontend deploys to Vercel from the repo root (see `vercel.json`).
 
 ## Status
-Contract and tests are done. Frontend is next. Built for Zama Developer Program Season 5: Confidential Gaming.
+Contract, tests and frontend are built. Made for Zama Developer Program Season 5: Confidential Gaming.
