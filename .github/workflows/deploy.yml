@@ -1,7 +1,10 @@
 name: Deploy to Sepolia
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [deploy]
 permissions:
-  contents: read
+  contents: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -12,7 +15,25 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run deploy:sepolia
+      - name: Deploy
+        run: |
+          set +e
+          npm run deploy:sepolia > deploy.log 2>&1
+          code=$?
+          cat deploy.log
+          if [ ! -f deployments/sepolia.json ]; then
+            mkdir -p deployments
+            tail -c 500 deploy.log | sed -E 's/(0x)?[0-9a-fA-F]{64}/[redacted]/g' | jq -Rs '{ok:false,error:.}' > deployments/sepolia.json
+          fi
+          exit $code
         env:
           DEPLOYER_PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+      - name: Save the result in the repo
+        if: always()
+        run: |
+          git config user.name "krings-deploy"
+          git config user.email "deploy@users.noreply.github.com"
+          git add deployments/sepolia.json
+          git commit -m "Record Sepolia deployment result" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"

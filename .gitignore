@@ -162,3 +162,6 @@ cache
 types
 fhevmTemp
 .env
+
+web/dist
+web/node_modules
