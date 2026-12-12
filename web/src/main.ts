@@ -8,6 +8,7 @@ const deep = params.get("game");
 if (deep && /^\d+$/.test(deep)) S.deepLink = Number(deep);
 try {
   S.recent = JSON.parse(localStorage.getItem("krings:recent") || "[]");
+  S.rulesSeen = localStorage.getItem("krings:rules") === "1";
 } catch {}
 
 setConnector(async (): Promise<Api> => {
