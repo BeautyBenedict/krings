@@ -2,6 +2,8 @@
 
 **One of you is lying.**
 
+> This project is not audited, endorsed or operated by Zama. Use at your own risk.
+
 Krings is a four-seat onchain heist built on the Zama Protocol. One seat is secretly the traitor.
 
 ## How it plays
